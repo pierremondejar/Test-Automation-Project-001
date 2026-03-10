@@ -6,10 +6,10 @@
  */
 
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+import { LoginPage } from '../lib/pages/LoginPage';
 
 test.describe('Login Page Tests', () => {
-   
+    
     let loginPage: LoginPage;
 
     test.beforeEach(async ({ page }) => {
@@ -41,4 +41,3 @@ test.describe('Login Page Tests', () => {
     
 });
 
- 

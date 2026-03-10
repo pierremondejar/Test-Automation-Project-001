@@ -12,7 +12,7 @@
     "rootDir": "./",
     "baseUrl": ".",
     "paths": {
-      "@pages/*": ["pages/*"],
+      "@pages/*": ["lib/pages/*"],
       "@tests/*": ["tests/*"]
     }
   },
