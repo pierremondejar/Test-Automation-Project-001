@@ -22,21 +22,29 @@ export class LoginPage extends BasePage {
 
     credentials = {
         validUsername: 'pierremondejar+test@gmail.com',
-        validPassword: 'Test@1234!'
+        validPassword: 'Test@1234!',
+        invalidUsername: 'pierremondejar+fail@gmail.com',
+        invalidPassword: 'Test@12345!'
      };
 
     expectedTexts = {
         loginTitleText: 'TestDino Demo Store - Premium Electronics & Gadgets Online',
         loginSuccessTest: 'Logged in successfully',
+        loginFailureTest: 'Invalid credentials'
     }
 
     constructor(page: Page) {
         super(page);
     }
 
-    async login(): Promise<void> {
-        await this.fill(this.locators.loginEmail, this.credentials.validUsername);
-        await this.fill(this.locators.loginPassword, this.credentials.validPassword);
+    async login(credentialType: string): Promise<void> {
+        if (credentialType === 'valid') {
+            await this.fill(this.locators.loginEmail, this.credentials.validUsername);
+            await this.fill(this.locators.loginPassword, this.credentials.validPassword);
+        } else {
+            await this.fill(this.locators.loginEmail, this.credentials.invalidUsername);
+            await this.fill(this.locators.loginPassword, this.credentials.invalidPassword);
+        }
         await this.click(this.locators.loginButton);
     }
 
@@ -46,10 +54,16 @@ export class LoginPage extends BasePage {
         await this.isVisible(this.locators.loginButton);
     }
 
-    async verifyLoginSuccess(): Promise<void> {
+    async verifyLoginStatus(credentialType: string): Promise<void> {
         const role = this.page.getByRole('status');
         const text = await role.innerText().catch(() => '');
-        await expect(text).toBe(this.expectedTexts.loginSuccessTest);
-  }
+    
+        if (credentialType === 'valid') {       
+            await expect(text).toBe(this.expectedTexts.loginSuccessTest);
+
+        } else {
+            await expect(text).toBe(this.expectedTexts.loginFailureTest);
+        }
+    }
  
 }       

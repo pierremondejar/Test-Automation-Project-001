@@ -19,23 +19,26 @@ test.describe('Login Page Tests', () => {
     });
 
     // Test to verify that the login page loads correctly
-    test('should load the login page', async () => {
-        
+    test('should load the login page', async () => {      
         await loginPage.waitForLoad();
         await loginPage.verifyPageTitle(loginPage.expectedTexts.loginTitleText);
         await loginPage.verifyLoginPageElements(); 
         await loginPage.getTitle();
-
     });
 
     // Test to verify that a user can successfully log in with valid credentials
-    test('should allow user to login with valid credentials', async () => {
-        
-        await loginPage.login();
+    test('should allow user to login with valid credentials', async () => {     
+        await loginPage.login('valid');
         await loginPage.waitForLoad();
-        await loginPage.verifyLoginSuccess();
-        
+        await loginPage.verifyLoginStatus('valid');       
     });
+
+    test('should not allow user to login with invalid credentials', async () => {   
+        await loginPage.login('invalid');
+        await loginPage.waitForLoad();
+        await loginPage.verifyLoginStatus('invalid');    
+    });
+    
 });
 
  
