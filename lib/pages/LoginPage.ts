@@ -1,16 +1,8 @@
 import { expect, type Locator, Page } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BasePage } from '@pages/BasePage';
 
 export class LoginPage extends BasePage {
-
-  
-    credentials = {
-        validEmail: 'pierremondejar+test@gmail.com',
-        validPassword: 'Test@1234!',
-        invalidEmail: 'pierremondejar+fail@gmail.com',
-        invalidPassword: 'Test@12345!'
-     };
-
+    
     readonly page: Page;
     readonly emailInput: Locator;
     readonly passwordInput: Locator;

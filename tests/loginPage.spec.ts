@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../lib/pages/LoginPage';
+import { LoginPage } from '@pages/LoginPage';
+import { users } from '@datafactory/users';
 
 test.describe('Login Page Tests', () => {
     
@@ -12,8 +13,8 @@ test.describe('Login Page Tests', () => {
     })
 
     test('should allow user to login with valid credentials', async () => {    
-        const email = loginPage.credentials.validEmail;
-        const password = loginPage.credentials.validPassword;
+        const email = users.credentials.validEmail;
+        const password = users.credentials.validPassword;
 
         await loginPage.logIn(email, password);
         await loginPage.verifyLoginConfirmation('valid');
@@ -21,8 +22,8 @@ test.describe('Login Page Tests', () => {
     })
 
     test('should not allow user to login with invalid credentials', async () => {   
-        const email = loginPage.credentials.invalidEmail;
-        const password = loginPage.credentials.invalidPassword;
+        const email = users.credentials.invalidEmail;
+        const password = users.credentials.invalidPassword;
 
         await loginPage.logIn(email, password);  
         await loginPage.verifyLoginConfirmation('invalid'); 
