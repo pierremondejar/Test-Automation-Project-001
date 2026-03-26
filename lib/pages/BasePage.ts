@@ -24,39 +24,6 @@ export class BasePage {
         await this.page.waitForLoadState('networkidle');
     }
 
-    async getTitle(): Promise<string> {
-        const title = await this.page.title();
-        return title;
-    }
-
-    async click(selector: string): Promise<void> {
-        await this.page.getByTestId(selector).click();
-    }
-
-    async fill(selector: string, text: string): Promise<void> {
-        await this.page.getByTestId(selector).fill(text);
-    }
-
-    async getText(selector: string): Promise<string> {
-        const locator = this.page.getByTestId(selector);
-        const text = await locator.innerText().catch(() => ''); 
-        return text.trim();
-        
-        }
-
-    async isVisible(selector: string): Promise<void> {
-        const locator = this.page.getByTestId(selector);
-        await expect(locator).toBeVisible();
-    }
-
-    async urlContains(substring: string): Promise<boolean> {
-        const url = this.page.url();
-        return url.includes(substring);
-    }
-
-    async verifyPageTitle(expectedTitle: string): Promise<boolean> {            
-        const title = await this.getTitle();
-        return title.includes(expectedTitle);
-    }
+    
 
 }
