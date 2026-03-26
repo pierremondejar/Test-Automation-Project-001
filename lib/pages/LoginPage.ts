@@ -1,11 +1,3 @@
-/**
- * LoginPage class represents the login page of the application in the Page Object Model.
- * It extends BasePage to inherit common browser interaction methods and provides
- * page-specific functionality for user authentication, such as filling credentials
- * and performing login actions. This encapsulates login-related selectors and logic
- * for better test maintainability.
- */
-
 import { expect, type Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
@@ -43,7 +35,6 @@ export class LoginPage extends BasePage {
     } 
 
     async verifyLoginConfirmation(loginType: string): Promise<void>{
-
         if(loginType == "valid"){
             await expect(this.loginConfirmation).toHaveText('Logged in successfully')
         }
