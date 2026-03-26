@@ -1,8 +1,9 @@
 import { expect, type Locator, Page } from '@playwright/test';
 import { BasePage } from '@pages/BasePage';
 
+
 export class LoginPage extends BasePage {
-    
+
     readonly page: Page;
     readonly emailInput: Locator;
     readonly passwordInput: Locator;

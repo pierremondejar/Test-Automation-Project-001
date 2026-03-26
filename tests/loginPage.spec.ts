@@ -1,18 +1,17 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { LoginPage } from '@pages/LoginPage';
 import { users } from '@datafactory/users';
+import { test } from '@fixtures/fixtures';
 
 test.describe('Login Page Tests', () => {
     
     let loginPage: LoginPage;
 
-    test.beforeEach(async ({ page }) => {
-        
-        loginPage = new LoginPage(page);
+    test.beforeEach(async ({ loginPage }) => {  
         await loginPage.navigateTo('login');
     })
 
-    test('should allow user to login with valid credentials', async () => {    
+    test('login with valid credentials', async ({loginPage}) => {    
         const email = users.credentials.validEmail;
         const password = users.credentials.validPassword;
 
@@ -21,7 +20,7 @@ test.describe('Login Page Tests', () => {
 
     })
 
-    test('should not allow user to login with invalid credentials', async () => {   
+    test('login with invalid credentials', async ({loginPage}) => {   
         const email = users.credentials.invalidEmail;
         const password = users.credentials.invalidPassword;
 
