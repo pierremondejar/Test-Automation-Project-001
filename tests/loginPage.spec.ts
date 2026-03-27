@@ -1,11 +1,8 @@
 import { expect } from '@playwright/test';
-import { LoginPage } from '@pages/LoginPage';
 import { users } from '@datafactory/users';
-import { test } from '@fixtures/fixtures';
+import { test } from '@fixtures/pages.fixture';
 
 test.describe('Login Page Tests', () => {
-    
-    let loginPage: LoginPage;
 
     test.beforeEach(async ({ loginPage }) => {  
         await loginPage.navigateTo('login');
