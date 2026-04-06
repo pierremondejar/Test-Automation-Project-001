@@ -1,0 +1,19 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://storedemo.testdino.com",
+      "localStorage": [
+        {
+          "name": "user_access_token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBpZXJyZW1vbmRlamFyK3Rlc3RAZ21haWwuY29tIiwiaWQiOiI2OWIwNGJmNTJiNGE4ODNiNzYxOTBkMGUiLCJpYXQiOjE3NzU1MTQxMTYsImV4cCI6MTc3NTUyMTMxNn0.NsPeInGzQsXcQrYKRUTainXF6cr3N2iCeMZRz_0L_uE"
+        },
+        {
+          "name": "userAddresses",
+          "value": "[]"
+        }
+      ],
+      "indexedDB": []
+    }
+  ]
+}
