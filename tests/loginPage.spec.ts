@@ -5,7 +5,8 @@ import { test } from '@fixtures/pages.fixture';
 test.describe('Login Page Tests', () => {
 
     test.beforeEach(async ({ loginPage }) => {  
-        await loginPage.navigateTo('login');
+        await loginPage.navigateTo("default");
+        await loginPage.clickNavbarButton('profile');
     })
 
     test('login with valid credentials', async ({loginPage}) => {    
