@@ -28,6 +28,8 @@ test.describe('User Account', () => {
     test('should allow users to delete an existing address', async ({accountPage}) => {
         await accountPage.clickAccountNavigation("Addresses");
         await accountPage.deleteAddressRecord();
+        await accountPage.verifyDeletedAllAddresses(addressData);
+        await accountPage.verifyAddYourFirstAddressButton();
     })
 
 

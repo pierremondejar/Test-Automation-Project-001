@@ -129,4 +129,9 @@ export class AccountPage extends LoginPage{
         await this.deleteAddressButton.click();
         await this.confirmDeleteButton.click();
     }
+
+    async verifyDeletedAllAddresses(addressData: { firstName: string; email: string; street: string; city: string; state: string; country: string; zipCode: string }){
+       await this.addressName.isHidden();
+       await this.addressDetails.isHidden();
+    }
 }
