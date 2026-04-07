@@ -4,4 +4,4 @@ playwright-report/
 *.log
 .env
 .DS_Store
-datafactory/users.ts
+datafactory/

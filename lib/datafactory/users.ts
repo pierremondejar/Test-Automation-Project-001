@@ -1,5 +1,4 @@
 export const users = {
-
     credentials: {
         validEmail: 'pierremondejar+test@gmail.com',
         validPassword: 'Test@1234!',

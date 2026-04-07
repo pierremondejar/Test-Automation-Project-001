@@ -18,15 +18,16 @@ export class LoginPage extends BasePage {
         this.loginButton = page.getByTestId('login-submit-button');
         this.loginTitle = page.getByTestId('login-title');
         this.loginConfirmation = page.getByRole('status');
+        
     }
 
-    async logIn(userEmail: string, userPassword: string): Promise<void>{
+    async logIn(userEmail: string, userPassword: string) {
         await this.emailInput.fill(userEmail);
         await this.passwordInput.fill(userPassword);
         await this.loginButton.click();
     } 
 
-    async verifyLoginConfirmation(loginType: string): Promise<void>{
+    async verifyLoginConfirmation(loginType: string) {
         if(loginType == "valid"){
             await expect(this.loginConfirmation).toHaveText('Logged in successfully')
         }
