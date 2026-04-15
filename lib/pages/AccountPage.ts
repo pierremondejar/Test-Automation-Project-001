@@ -1,16 +1,12 @@
 import { expect, type Locator, Page } from '@playwright/test';
 import { users } from "@datafactory/users";
 import { LoginPage } from './LoginPage';
-import { TIMEOUT } from 'node:dns';
-import { time } from 'node:console';
-import { addressData } from '@datafactory/addresses';
-
 
 export class AccountPage extends LoginPage{
 
     readonly page: Page;
 
-    // Locators for user profile card
+    // Locators for User Profile card
     readonly fullName: Locator;
     readonly email: Locator;
     readonly navigationMenuItem: Locator
@@ -33,10 +29,6 @@ export class AccountPage extends LoginPage{
     readonly updateAddressButton: Locator;
     readonly logoutConfirmation: Locator;
     readonly addNewAddressButton: Locator;
-    // readonly addressCard: Locator;
-    // readonly addressCardName: Locator;
-    // readonly addressCardFullAddress: Locator;
-
 
     constructor(page: Page) {
         super(page);
@@ -59,9 +51,6 @@ export class AccountPage extends LoginPage{
         this.updateAddressButton = page.getByRole('button', { name: 'Update Address' });
         this.logoutConfirmation = page.getByRole('status'); 
         this.addNewAddressButton = page.getByRole('button', { name: 'Add New Address' }); 
-
-
-
     }
 
     async verifyUserFullName(){    
