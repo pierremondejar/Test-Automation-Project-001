@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "types": ["node"],
     "target": "ES2020",
     "lib": ["ES2020", "DOM"],
     "module": "commonjs",
@@ -10,12 +11,12 @@
     "resolveJsonModule": true,
     "outDir": "./dist",
     "rootDir": "./",
-    "baseUrl": ".",
+    //"baseUrl": "./",
     "paths": {
-      "@pages/*": ["lib/pages/*"],
-      "@datafactory/*": ["lib/datafactory/*"],
-      "@fixtures/*": ["lib/fixtures/*"],
-      "@tests/*": ["tests/*"]
+      "@pages/*": ["./lib/pages/*"],
+      "@datafactory/*": ["./lib/datafactory/*"],
+      "@fixtures/*": ["./lib/fixtures/*"],
+      "@tests/*": ["./tests/*"]
     }
   },
   "include": ["**/*.ts"],
