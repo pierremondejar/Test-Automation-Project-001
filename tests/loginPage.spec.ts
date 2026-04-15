@@ -6,7 +6,7 @@ test.describe('Login', () => {
     test.use({ storageState: { cookies: [], origins: [] } }); 
 
     test.beforeEach(async ({ loginPage }) => {  
-        await loginPage.navigateTo("default");
+        await loginPage.navigateTo('');
         await loginPage.clickNavbarButton('profile');
     })
 
@@ -25,6 +25,10 @@ test.describe('Login', () => {
 
         await loginPage.logIn(email, password);  
         await loginPage.verifyLoginConfirmation('invalid'); 
+    })
+
+     test.afterAll(async ({ loginPage }) => {  
+        await loginPage.page.close();
     })
 
  })

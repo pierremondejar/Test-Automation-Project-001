@@ -49,6 +49,10 @@ test.describe('User Account', () => {
         })    
     })  
 
+    test.afterAll(async({accountPage}) => {
+        await accountPage.page.close();
+    })
+
     
  
 

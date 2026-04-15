@@ -35,6 +35,7 @@ export default defineConfig({
       name: 'setup',
       testMatch: /.*\.setup\.ts/,
     },
+ 
     {
       name: 'chromium',
       //grepInvert: /@noauth/, // optional filter
@@ -63,6 +64,18 @@ export default defineConfig({
         storageState: 'playwright/.auth/user.json',
       },
       dependencies: ['setup'],
+      
+    },
+
+    {
+      name: 'iPhone 14 Pro Max',
+      //grepInvert: /@noauth/, // optional filter
+      use: {
+        ...devices['iPhone 14 Pro Max'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
+      
     },
 
     // {
