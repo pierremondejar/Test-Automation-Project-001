@@ -26,9 +26,4 @@ test.describe('Login', () => {
         await loginPage.logIn(email, password);  
         await loginPage.verifyLoginConfirmation('invalid'); 
     })
-
-     test.afterAll(async ({ loginPage }) => {  
-        await loginPage.page.close();
-    })
-
  })

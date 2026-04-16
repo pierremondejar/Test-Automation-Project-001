@@ -67,16 +67,6 @@ export default defineConfig({
       
     },
 
-    {
-      name: 'iPhone 14 Pro Max',
-      //grepInvert: /@noauth/, // optional filter
-      use: {
-        ...devices['iPhone 14 Pro Max'],
-        storageState: 'playwright/.auth/user.json',
-      },
-      dependencies: ['setup'],
-      
-    },
 
     // {
     //   name: 'public',
