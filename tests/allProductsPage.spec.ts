@@ -20,4 +20,10 @@ test.describe('All Products Page', () => {
         await allProductsPage.verifySearchProduct();
 
     })    
+
+    test('should be able to add a product to the wishlist', async({allProductsPage}) => {
+        await allProductsPage.addAllToWishlist();
+        await allProductsPage.clickNavbarButton('wishlist');
+        await allProductsPage.verifyAllProductsInWishlist();
+    })
 })

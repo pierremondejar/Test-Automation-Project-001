@@ -2,8 +2,7 @@ import { expect, type Locator, Page } from '@playwright/test';
 import { BasePage} from './BasePage';
 import testData from '@datafactory/products/products.json'
 import searchData from '@datafactory/searchData.json'
-import fs from 'fs';
-import path from 'path';
+
 
 
 export class AllProductsPage extends BasePage {
@@ -18,6 +17,8 @@ export class AllProductsPage extends BasePage {
     readonly productContainer: Locator;
     readonly searchProduct: Locator;
     readonly searchResultCount: Locator;
+    readonly wishedProductName: Locator;
+    readonly wishedProductPrice: Locator;
 
 
     constructor(page: Page){
@@ -31,12 +32,12 @@ export class AllProductsPage extends BasePage {
         this.productContainer = page.locator('.border');
         this.searchProduct = page.getByTestId('all-products-search-input');
         this.searchResultCount = page.getByTestId('all-products-results-count');
+        this.wishedProductName = page.getByTestId('wishlist-product-name');
+        this.wishedProductPrice = page.getByTestId('wishlist-product-price');
     }
 
     async verifyEachProductDetails(){
         for(const product of testData.products) {
-            // const basePhotoPath = path.resolve(__dirname, '../datafactory/products/productPhotos/' + product.productPhoto);
-            // const basePhoto = fs.readFileSync(basePhotoPath);
             const actualPhoto = await this.page.locator('.border').filter({hasText: product.productName}).locator('.object-contain')
             const productName = this.productContainer.filter({hasText: product.productName}).getByTestId('all-products-header');
             const productPrice =  this.productContainer.filter({hasText: product.productName}).getByTestId('all-products-price');
@@ -72,7 +73,36 @@ export class AllProductsPage extends BasePage {
 
     }
 
-    async addToWishlist(){
+    async addToWishlist(productName: string){
+        const addToWishlistButton = this.productContainer.filter({hasText: productName}).getByTestId('all-products-wishlist-button');
+        await addToWishlistButton.click();
+   
+    }
 
+    async addAllToWishlist(){
+        for(const product of testData.products){
+           await this.addToWishlist(product.productName);
+        }
+    }
+
+    async verifyProductInWishlist(productName: string, price: string){
+        const wishedProductName = this.wishedProductName.filter({hasText: productName});
+        const wishedProductPrice = this.productContainer.filter({hasText: productName}).getByTestId('wishlist-product-price');
+        const wishedProductPhoto = this.productContainer.filter({hasText: productName}).getByTestId('wishlist-product-image')
+
+        await expect(wishedProductName).toBeVisible();
+        await expect(wishedProductPrice).toBeVisible();
+        await expect(wishedProductPhoto).toBeVisible();
+        
+        await expect(wishedProductName).toHaveText(productName);
+        await expect(wishedProductPrice).toHaveText(price);
+        await expect(wishedProductPhoto).toHaveScreenshot(productName+'.png');
+    }
+
+    async verifyAllProductsInWishlist(){
+        this.page.reload();
+        for(const product of testData.products){
+            await this.verifyProductInWishlist(product.productName, product.productPrice);
+        }
     }
 }
