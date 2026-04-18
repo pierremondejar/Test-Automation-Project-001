@@ -6,14 +6,15 @@ export class BasePage {
     readonly goToProfile: Locator;
     readonly goToAllProducts: Locator;
     readonly goToWishlist: Locator;
+    readonly goToCart: Locator;
 
 
     constructor(page: Page){
-    
         this.page = page;
         this.goToProfile = page.getByTestId('header-user-icon');
-        this.goToAllProducts = page.getByTestId('header-menu-all-products')
-        this.goToWishlist = page.getByTestId('header-wishlist-button')
+        this.goToAllProducts = page.getByTestId('header-menu-all-products');
+        this.goToWishlist = page.getByTestId('header-wishlist-button');
+        this.goToCart = page.getByTestId('header-cart-icon');
 
     }
 
@@ -40,6 +41,9 @@ export class BasePage {
                 break;
             case 'all products':
                 await this.goToAllProducts.click();
+                break;
+            case 'cart':
+                await this.goToCart.click();
                 break;
             default:
                 throw new Error(`Button '${button}' is not recognized`);
