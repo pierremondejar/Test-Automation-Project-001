@@ -25,7 +25,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-
+  
     //storageState: 'auth.json', 
   },
 
@@ -42,6 +42,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         storageState: 'playwright/.auth/user.json',
+        viewport: { width: 1512, height: 982 },
       },
       dependencies: ['setup'],
     },
@@ -52,6 +53,7 @@ export default defineConfig({
       use: { 
         ...devices['Desktop Firefox'],
         storageState: 'playwright/.auth/user.json',
+        viewport: { width: 1512, height: 982 },
       },
       dependencies: ['setup'],
     },
@@ -62,6 +64,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Safari'],
         storageState: 'playwright/.auth/user.json',
+        viewport: { width: 1512, height: 982 },
       },
       dependencies: ['setup'],
       

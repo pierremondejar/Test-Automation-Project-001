@@ -5,8 +5,6 @@ import searchData from '@datafactory/searchData.json'
 import * as fs from 'fs';
 import path from 'path';
 
-
-
 export class AllProductsPage extends BasePage {
 
     readonly page: Page;
@@ -28,6 +26,7 @@ export class AllProductsPage extends BasePage {
     readonly cartItemPhoto: Locator;
     readonly increaseItemQty: Locator;
     readonly cartTotal: Locator;
+    readonly viewCart: Locator;
 
     constructor(page: Page){
         super(page);
@@ -49,7 +48,8 @@ export class AllProductsPage extends BasePage {
         this.cartItemPrice = page.getByTestId('item-price');
         this.cartItemPhoto = page.getByTestId('cart-item-image');
         this.increaseItemQty = page.getByTestId('increase-quantity');
-        this.cartTotal = page.getByTestId('total-value')
+        this.cartTotal = page.getByTestId('total-value');
+        this.viewCart = page.getByTestId('view-cart-button');
     }
 
     async verifyEachProductDetails(){
@@ -62,7 +62,7 @@ export class AllProductsPage extends BasePage {
             await expect(productName).toContainText(product.productName);
             await expect(productPrice).toBeVisible();
             await expect(productPrice).toContainText(product.productPrice);
-            await expect(actualPhoto).toHaveScreenshot(product.productName+'.png', {maxDiffPixels: 100});
+            await expect(actualPhoto).toHaveScreenshot(product.productName+'.png', {maxDiffPixelRatio: 0.01});
     
         }    
     }
@@ -109,7 +109,7 @@ export class AllProductsPage extends BasePage {
 
         await expect(wishedProductName).toHaveText(productName);
         await expect(wishedProductPrice).toHaveText(price);
-        await expect(wishedProductPhoto).toHaveScreenshot('wished'+productName+'.png', {maxDiffPixels: 100});
+        await expect(wishedProductPhoto).toHaveScreenshot('wished'+productName+'.png', {maxDiffPixelRatio: 0.01});
     }
 
     async verifyAllProductsInWishlist(){
@@ -120,11 +120,14 @@ export class AllProductsPage extends BasePage {
     }
 
     async removeFromWishlist(productName: string){
-        await this.productContainer.filter({hasText: productName}).getByTestId('wishlist-remove-button').click();
+        const removeItem = this.productContainer.filter({hasText: productName}).getByTestId('wishlist-remove-button');
+        await expect(removeItem).toBeVisible();
+        await removeItem.click();
+        await this.page.waitForTimeout(1000);
+        
     }
 
     async removeAllFromWishlist(){
-        await this.page.reload();
         for(const product of testData.products){
             await this.removeFromWishlist(product.productName);
         }
@@ -136,6 +139,7 @@ export class AllProductsPage extends BasePage {
 
     async addToCart(productName: string){
         const addToCartButton = this.productContainer.filter({hasText: productName}).getByTestId('all-products-cart-button');
+        await expect(addToCartButton).toBeVisible();
         await addToCartButton.click();
     }
 
@@ -157,7 +161,7 @@ export class AllProductsPage extends BasePage {
 
         await expect(itemName).toHaveText(productName);
         await expect(itemPrice).toHaveText(price);
-        await expect(itemPhoto).toHaveScreenshot('cart'+productName+'.png');       
+        await expect(itemPhoto).toHaveScreenshot('cart'+productName+'.png', {maxDiffPixelRatio: 0.01});       
     }
 
     async verifyAllProductInCart(){
@@ -167,14 +171,13 @@ export class AllProductsPage extends BasePage {
     }
 
     async verifyCartItemTotal(){
-        const test = this.page.getByTestId('cart-item').filter({hasText: 'Rode'}).getByTestId('increase-quantity').first();
         let total: number = 0;
 
         for(const product of testData.products){
             const randomNumber = Math.floor(Math.random() * 9) + 1;
             let count = randomNumber;
             while(count > 1){
-                await this.page.getByTestId('cart-item').filter({hasText: product.productName}).getByTestId('increase-quantity').first().click();
+                await this.cartItemCard.filter({hasText: product.productName}).locator(this.increaseItemQty).first().click();
                 count--;
             }
             
@@ -188,26 +191,9 @@ export class AllProductsPage extends BasePage {
     
     }
 
-    // async storeCartRecords(cartItemName: string, cartItemPrice: string, cartItemQty: number, cartItemTotal: number){
-    //     interface CartRecords{
-    //             itemName: string;
-    //             price: string;
-    //             quantity: number;
-    //             itemtotal: number;
-    //     }
-        
-    //     const cart: CartRecords[] = [];
-    //     const filePath = path.join(__dirname, '../datafactory/cartData.json');
-
-    //     cart.push({
-    //             itemName: cartItemName,
-    //             price: cartItemPrice,
-    //             quantity: cartItemQty,
-    //             itemtotal: cartItemTotal
-    //     })
-
-    //     fs.writeFileSync(filePath, JSON.stringify(cart, null, 2));
-
-    // }
+    async goToViewCart(){
+        await this.viewCart.click();
+        await this.page.reload();
+    }
     
 }

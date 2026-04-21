@@ -1,7 +1,6 @@
 import { test } from '@fixtures/pages.fixture';
-import { AllProductsPage } from '@pages/AllProductsPage';
 
-test.describe('All Products Page', () => {
+test.describe('All Products Page', async () => {
     test.use({ storageState: { cookies: [], origins: [] } }); 
 
     test.beforeEach(async ({allProductsPage}) => {
