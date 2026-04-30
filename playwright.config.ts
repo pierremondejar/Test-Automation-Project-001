@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 import * as dotenv from 'dotenv';
 
 // Load local env variables
-dotenv.config();
+//dotenv.config();
 
 /**
  * @see https://playwright.dev/docs/test-configuration
