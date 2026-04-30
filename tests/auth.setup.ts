@@ -2,10 +2,14 @@ import { test as setup, expect } from '@playwright/test';
 import { users } from '@datafactory/users';
 
 setup('Authenticate', async ({ page }) => {
-  const email = users.credentials.validEmail;
-  const password = users.credentials.validPassword;
+  //const email = users.credentials.validEmail;
+  //const password = users.credentials.validPassword;
+  //baseURL = 'https://storedemo.testdino.com/'
+  const email = process.env.VALID_USER_EMAIL;
+  const password = process.env.VALID_USER_PASSWORD;
+  const baseURL = process.env.BASE_URL;
 
-  await page.goto('https://storedemo.testdino.com/login');
+  await page.goto(baseURL);
   await page.getByTestId('login-email-input').fill(email);
   await page.getByTestId('login-password-input').fill(password);
   await page.getByTestId('login-submit-button').click();

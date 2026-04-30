@@ -21,7 +21,7 @@ export class LoginPage extends BasePage {
         
     }
 
-    async logIn(userEmail: string, userPassword: string) {
+    async logIn(userEmail: any, userPassword: any) {
         await this.emailInput.fill(userEmail);
         await this.passwordInput.fill(userPassword);
         await this.loginButton.click();

@@ -1,5 +1,5 @@
 import { expect, type Locator, Page } from '@playwright/test';
-import { users } from "@datafactory/users";
+import { users } from "@datafactory/personalInfo";
 import { LoginPage } from './LoginPage';
 
 export class AccountPage extends LoginPage{
@@ -54,18 +54,18 @@ export class AccountPage extends LoginPage{
     }
 
     async verifyUserFullName(){    
-        await expect(this.fullName).toHaveText(users.credentials.userFullName);
+        await expect(this.fullName).toHaveText(users.info.userFullName);
     }
 
     async verifyUserEmail(){    
-        await expect(this.email).toHaveText(users.credentials.validEmail);
+        await expect(this.email).toHaveText(users.info.validEmail);
     }
 
     async verifyPersonalInfo(){
-        await expect(this.firstNameInput).toHaveValue(users.credentials.userFirstName);
-        await expect(this.lastNameInput).toHaveValue(users.credentials.userLastName);
-        await expect(this.emailInput).toHaveValue(users.credentials.validEmail);
-        await expect(this.contactInput).toHaveValue(users.credentials.userContact);
+        await expect(this.firstNameInput).toHaveValue(users.info.userFirstName);
+        await expect(this.lastNameInput).toHaveValue(users.info.userLastName);
+        await expect(this.emailInput).toHaveValue(users.info.validEmail);
+        await expect(this.contactInput).toHaveValue(users.info.userContact);
     }
     
     async clickAccountNavigation(navOption: string){      
