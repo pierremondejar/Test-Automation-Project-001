@@ -215,11 +215,67 @@ Serve Allure results directly:
 npm run report:allure:serve
 ```
 
+## GitHub Actions Integration
+
+This repository includes a GitHub Actions workflow at `.github/workflows/playwright-allure.yml` for automated CI execution.
+
+### Workflow Triggers
+
+The workflow runs on:
+
+- Push events to `main` and `master`
+- Pull requests targeting `main` and `master`
+- Manual execution through `workflow_dispatch`
+
+### CI Workflow Summary
+
+The pipeline performs the following steps:
+
+- Checks out the repository
+- Sets up Node.js 20 with npm caching
+- Sets up Java 17 for Allure report generation
+- Installs project dependencies with `npm ci`
+- Installs Playwright browsers and required OS dependencies
+- Runs the Playwright test suite
+- Generates an Allure report
+- Uploads Playwright and Allure artifacts for later review
+
+### Uploaded Artifacts
+
+The workflow publishes the following artifacts:
+
+- `playwright-report`
+- `allure-report`
+- `allure-results`
+
+These artifacts make it easier to review failures, inspect execution results, and download test evidence from GitHub Actions runs.
+
+### Required Repository Secrets
+
+For secure CI execution, runtime values should be stored in GitHub repository secrets rather than hardcoded in workflow files.
+
+The workflow is already configured to consume these secrets:
+
+- `BASE_URL`
+- `VALID_USER_EMAIL`
+- `VALID_USER_PASSWORD`
+- `INVALID_USER_EMAIL`
+- `INVALID_USER_PASSWORD`
+
+### Security Notes
+
+- Do not commit real credentials or environment-specific secrets to the repository.
+- Prefer GitHub Actions secrets for CI and environment variables for local execution.
+- Avoid printing sensitive values in test logs, debug output, or reports.
+- Rotate test credentials regularly if they are shared across environments.
+
 ## Authentication Strategy
 
 The suite uses `tests/auth.setup.ts` to perform login once and save authenticated session data to `playwright/.auth/user.json`. Browser projects depend on this setup project so authenticated tests can reuse the session efficiently.
 
 Tests that validate login behavior intentionally override `storageState` with an empty session so authentication scenarios remain independent.
+
+For a fully secure setup, authentication inputs should come from environment variables or CI secrets instead of local source-controlled test data.
 
 ## Notes
 
@@ -237,8 +293,8 @@ Tests that validate login behavior intentionally override `storageState` with an
 
 ## Future Improvements
 
-- Move credentials and environment-specific values to environment variables
-- Add CI pipeline integration for automated execution
+- Complete the migration of credentials and environment-specific values to environment variables across all tests
+- Enhance the CI pipeline with environment-based test selection, notifications, and stricter quality gates
 - Add tagging for smoke, regression, and feature-based runs
 - Expand negative and edge-case coverage
 - Add linting and formatting automation for test code consistency
