@@ -5,9 +5,6 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  schedule:
-    # Runs at the start of every hour (00:00, 01:00, 02:00, etc.)
-    - cron: '0 * * * *'
   workflow_dispatch:
 
 
