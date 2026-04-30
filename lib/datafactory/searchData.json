@@ -1,0 +1,519 @@
+{
+  "searchTests": [
+    {
+      "name": "exact match - full product name",
+      "query": "GoPro HERO10 Black",
+      "expectedCount": 1,
+      "expectedResults": [
+        "GoPro HERO10 Black"
+      ],
+      "topResult": "GoPro HERO10 Black",
+      "type": "positive"
+    },
+    {
+      "name": "exact match - full product name with punctuation",
+      "query": "SanDisk Ultra Dual Drive 32GB USB 3.0",
+      "expectedCount": 1,
+      "expectedResults": [
+        "SanDisk Ultra Dual Drive 32GB USB 3.0"
+      ],
+      "topResult": "SanDisk Ultra Dual Drive 32GB USB 3.0",
+      "type": "positive"
+    },
+    {
+      "name": "brand match - Apple",
+      "query": "Apple",
+      "expectedCount": 2,
+      "expectedResults": [
+        "Apple iPad Air (2022, 5th Gen)",
+        "Apple Watch Series 7"
+      ],
+      "topResult": "Apple iPad Air (2022, 5th Gen)",
+      "type": "positive"
+    },
+    {
+      "name": "brand match - SanDisk",
+      "query": "SanDisk",
+      "expectedCount": 2,
+      "expectedResults": [
+        "SanDisk Ultra Dual Drive 32GB USB 3.0",
+        "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader"
+      ],
+      "topResult": "SanDisk Ultra Dual Drive 32GB USB 3.0",
+      "type": "positive"
+    },
+    {
+      "name": "brand match - Logitech",
+      "query": "Logitech",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Logitech MX Master 3 Wireless Mouse"
+      ],
+      "topResult": "Logitech MX Master 3 Wireless Mouse",
+      "type": "positive"
+    },
+    {
+      "name": "brand match - Samsung",
+      "query": "Samsung",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Samsung 32-inch UHD 4K Smart TV"
+      ],
+      "topResult": "Samsung 32-inch UHD 4K Smart TV",
+      "type": "positive"
+    },
+    {
+      "name": "brand match - HP",
+      "query": "HP",
+      "expectedCount": 1,
+      "expectedResults": [
+        "HP LaserJet Pro MFP M428fdw Wireless Printer"
+      ],
+      "topResult": "HP LaserJet Pro MFP M428fdw Wireless Printer",
+      "type": "positive"
+    },
+    {
+      "name": "brand match - Dell",
+      "query": "Dell",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Dell XPS 13 (2021) Laptop"
+      ],
+      "topResult": "Dell XPS 13 (2021) Laptop",
+      "type": "positive"
+    },
+    {
+      "name": "product type keyword - Laptop",
+      "query": "Laptop",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Dell XPS 13 (2021) Laptop"
+      ],
+      "topResult": "Dell XPS 13 (2021) Laptop",
+      "type": "positive"
+    },
+    {
+      "name": "product type keyword - Speaker",
+      "query": "Speaker",
+      "expectedCount": 1,
+      "expectedResults": [
+        "JBL Charge 4 Bluetooth Speaker"
+      ],
+      "topResult": "JBL Charge 4 Bluetooth Speaker",
+      "type": "positive"
+    },
+    {
+      "name": "product type keyword - Mouse",
+      "query": "Mouse",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Logitech MX Master 3 Wireless Mouse"
+      ],
+      "topResult": "Logitech MX Master 3 Wireless Mouse",
+      "type": "positive"
+    },
+    {
+      "name": "product type keyword - Router",
+      "query": "Router",
+      "expectedCount": 1,
+      "expectedResults": [
+        "TP-Link Archer AX73 Wi-Fi 6 Router"
+      ],
+      "topResult": "TP-Link Archer AX73 Wi-Fi 6 Router",
+      "type": "positive"
+    },
+    {
+      "name": "product type keyword - Printer",
+      "query": "Printer",
+      "expectedCount": 1,
+      "expectedResults": [
+        "HP LaserJet Pro MFP M428fdw Wireless Printer"
+      ],
+      "topResult": "HP LaserJet Pro MFP M428fdw Wireless Printer",
+      "type": "positive"
+    },
+    {
+      "name": "product type keyword - Projector",
+      "query": "Projector",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Epson EF-100 Smart Portable Projector"
+      ],
+      "topResult": "Epson EF-100 Smart Portable Projector",
+      "type": "positive"
+    },
+    {
+      "name": "product type keyword - TV",
+      "query": "TV",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Samsung 32-inch UHD 4K Smart TV"
+      ],
+      "topResult": "Samsung 32-inch UHD 4K Smart TV",
+      "type": "positive"
+    },
+    {
+      "name": "connectivity keyword - Wireless",
+      "query": "Wireless",
+      "expectedCount": 2,
+      "expectedResults": [
+        "Logitech MX Master 3 Wireless Mouse",
+        "HP LaserJet Pro MFP M428fdw Wireless Printer"
+      ],
+      "topResult": "Logitech MX Master 3 Wireless Mouse",
+      "type": "positive"
+    },
+    {
+      "name": "connectivity keyword - Bluetooth",
+      "query": "Bluetooth",
+      "expectedCount": 1,
+      "expectedResults": [
+        "JBL Charge 4 Bluetooth Speaker"
+      ],
+      "topResult": "JBL Charge 4 Bluetooth Speaker",
+      "type": "positive"
+    },
+    {
+      "name": "feature keyword - Smart",
+      "query": "Smart",
+      "expectedCount": 2,
+      "expectedResults": [
+        "Samsung 32-inch UHD 4K Smart TV",
+        "Epson EF-100 Smart Portable Projector"
+      ],
+      "topResult": "Samsung 32-inch UHD 4K Smart TV",
+      "type": "positive"
+    },
+    {
+      "name": "storage keyword - USB",
+      "query": "USB",
+      "expectedCount": 2,
+      "expectedResults": [
+        "SanDisk Ultra Dual Drive 32GB USB 3.0",
+        "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader"
+      ],
+      "topResult": "SanDisk Ultra Dual Drive 32GB USB 3.0",
+      "type": "positive"
+    },
+    {
+      "name": "storage keyword - USB-C",
+      "query": "USB-C",
+      "expectedCount": 1,
+      "expectedResults": [
+        "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader"
+      ],
+      "topResult": "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader",
+      "type": "positive"
+    },
+    {
+      "name": "resolution keyword - 4K",
+      "query": "4K",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Samsung 32-inch UHD 4K Smart TV"
+      ],
+      "topResult": "Samsung 32-inch UHD 4K Smart TV",
+      "type": "positive"
+    },
+    {
+      "name": "portability keyword - Portable",
+      "query": "Portable",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Epson EF-100 Smart Portable Projector"
+      ],
+      "topResult": "Epson EF-100 Smart Portable Projector",
+      "type": "positive"
+    },
+    {
+      "name": "partial match - Watch",
+      "query": "Watch",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Apple Watch Series 7"
+      ],
+      "topResult": "Apple Watch Series 7",
+      "type": "positive"
+    },
+    {
+      "name": "partial match - iPad",
+      "query": "iPad",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Apple iPad Air (2022, 5th Gen)"
+      ],
+      "topResult": "Apple iPad Air (2022, 5th Gen)",
+      "type": "positive"
+    },
+    {
+      "name": "partial match - Archer",
+      "query": "Archer",
+      "expectedCount": 1,
+      "expectedResults": [
+        "TP-Link Archer AX73 Wi-Fi 6 Router"
+      ],
+      "topResult": "TP-Link Archer AX73 Wi-Fi 6 Router",
+      "type": "positive"
+    },
+    {
+      "name": "partial match - LaserJet",
+      "query": "LaserJet",
+      "expectedCount": 1,
+      "expectedResults": [
+        "HP LaserJet Pro MFP M428fdw Wireless Printer"
+      ],
+      "topResult": "HP LaserJet Pro MFP M428fdw Wireless Printer",
+      "type": "positive"
+    },
+    {
+      "name": "model token search - HERO10",
+      "query": "HERO10",
+      "expectedCount": 1,
+      "expectedResults": [
+        "GoPro HERO10 Black"
+      ],
+      "topResult": "GoPro HERO10 Black",
+      "type": "positive"
+    },
+    {
+      "name": "model token search - AX73",
+      "query": "AX73",
+      "expectedCount": 1,
+      "expectedResults": [
+        "TP-Link Archer AX73 Wi-Fi 6 Router"
+      ],
+      "topResult": "TP-Link Archer AX73 Wi-Fi 6 Router",
+      "type": "positive"
+    },
+    {
+      "name": "model token search - XPS 13",
+      "query": "XPS 13",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Dell XPS 13 (2021) Laptop"
+      ],
+      "topResult": "Dell XPS 13 (2021) Laptop",
+      "type": "positive"
+    },
+    {
+      "name": "model token search - Series 7",
+      "query": "Series 7",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Apple Watch Series 7"
+      ],
+      "topResult": "Apple Watch Series 7",
+      "type": "positive"
+    },
+    {
+      "name": "numeric token search - 32GB",
+      "query": "32GB",
+      "expectedCount": 1,
+      "expectedResults": [
+        "SanDisk Ultra Dual Drive 32GB USB 3.0"
+      ],
+      "topResult": "SanDisk Ultra Dual Drive 32GB USB 3.0",
+      "type": "positive"
+    },
+    {
+      "name": "numeric token search - 4TB",
+      "query": "4TB",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Seagate 4TB External Hard Drive"
+      ],
+      "topResult": "Seagate 4TB External Hard Drive",
+      "type": "positive"
+    },
+    {
+      "name": "numeric token search - 2022",
+      "query": "2022",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Apple iPad Air (2022, 5th Gen)"
+      ],
+      "topResult": "Apple iPad Air (2022, 5th Gen)",
+      "type": "positive"
+    },
+    {
+      "name": "numeric token search - 2021",
+      "query": "2021",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Dell XPS 13 (2021) Laptop"
+      ],
+      "topResult": "Dell XPS 13 (2021) Laptop",
+      "type": "positive"
+    },
+    {
+      "name": "case insensitive - lowercase apple",
+      "query": "apple",
+      "expectedCount": 2,
+      "expectedResults": [
+        "Apple iPad Air (2022, 5th Gen)",
+        "Apple Watch Series 7"
+      ],
+      "topResult": "Apple iPad Air (2022, 5th Gen)",
+      "type": "positive"
+    },
+    {
+      "name": "case insensitive - mixed case sandisk",
+      "query": "sAnDiSk",
+      "expectedCount": 2,
+      "expectedResults": [
+        "SanDisk Ultra Dual Drive 32GB USB 3.0",
+        "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader"
+      ],
+      "topResult": "SanDisk Ultra Dual Drive 32GB USB 3.0",
+      "type": "positive"
+    },
+    {
+      "name": "hyphen handling - TP-Link",
+      "query": "TP-Link",
+      "expectedCount": 1,
+      "expectedResults": [
+        "TP-Link Archer AX73 Wi-Fi 6 Router"
+      ],
+      "topResult": "TP-Link Archer AX73 Wi-Fi 6 Router",
+      "type": "positive"
+    },
+    {
+      "name": "hyphen handling - Wi-Fi",
+      "query": "Wi-Fi",
+      "expectedCount": 1,
+      "expectedResults": [
+        "TP-Link Archer AX73 Wi-Fi 6 Router"
+      ],
+      "topResult": "TP-Link Archer AX73 Wi-Fi 6 Router",
+      "type": "positive"
+    },
+    {
+      "name": "phrase match - External Hard Drive",
+      "query": "External Hard Drive",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Seagate 4TB External Hard Drive"
+      ],
+      "topResult": "Seagate 4TB External Hard Drive",
+      "type": "positive"
+    },
+    {
+      "name": "single token from phrase - Condenser",
+      "query": "Condenser",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Rode NT1-A Condenser Mic"
+      ],
+      "topResult": "Rode NT1-A Condenser Mic",
+      "type": "positive"
+    },
+    {
+      "name": "single token from phrase - Mic",
+      "query": "Mic",
+      "expectedCount": 1,
+      "expectedResults": [
+        "Rode NT1-A Condenser Mic"
+      ],
+      "topResult": "Rode NT1-A Condenser Mic",
+      "type": "positive"
+    },
+    {
+      "name": "single token from phrase - Reader",
+      "query": "Reader",
+      "expectedCount": 1,
+      "expectedResults": [
+        "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader"
+      ],
+      "topResult": "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader",
+      "type": "positive"
+    },
+    {
+      "name": "single token from phrase - Drive",
+      "query": "Drive",
+      "expectedCount": 2,
+      "expectedResults": [
+        "Seagate 4TB External Hard Drive",
+        "SanDisk Ultra Dual Drive 32GB USB 3.0"
+      ],
+      "topResult": "Seagate 4TB External Hard Drive",
+      "type": "positive"
+    },
+    {
+      "name": "negative - no results for unrelated product",
+      "query": "PlayStation",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for nonexistent brand",
+      "query": "Sony",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for nonexistent category",
+      "query": "Headphones",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for typo brand",
+      "query": "Aple",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for typo product type",
+      "query": "Laptpo",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for over-specific query not in dataset",
+      "query": "Apple iPhone 15",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for random string",
+      "query": "asdfghjkl",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for special characters only",
+      "query": "@@@###",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for whitespace only",
+      "query": "   ",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for unsupported model token",
+      "query": "HERO11",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    },
+    {
+      "name": "negative - no results for unsupported storage size",
+      "query": "8TB",
+      "expectedCount": 0,
+      "expectedResults": [],
+      "type": "negative"
+    }
+  ]
+}

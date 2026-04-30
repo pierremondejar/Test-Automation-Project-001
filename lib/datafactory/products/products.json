@@ -1,0 +1,88 @@
+{
+  "products": [
+    {
+      "productName": "Rode NT1-A Condenser Mic",
+      "productPhoto": "01-Rode-NT1-A-Condenser-Mic.png",
+      "productPrice": "$240",
+      "productRating": 4
+    },
+    {
+      "productName": "JBL Charge 4 Bluetooth Speaker",
+      "productPhoto": "02-JBL-Charge-4-Bluetooth-Speaker.png",
+      "productPrice": "$145",
+      "productRating": 4
+    },
+    {
+      "productName": "Seagate 4TB External Hard Drive",
+      "productPhoto": "03-Seagate-4TB-External-Hard-Drive.webp",
+      "productPrice": "$85",
+      "productRating": 4
+    },
+    {
+      "productName": "SanDisk Ultra Dual Drive 32GB USB 3.0",
+      "productPhoto": "04-SanDisk-Ultra-Dual-Drive-32GB-USB-3-0.webp",
+      "productPrice": "$15",
+      "productRating": 4
+    },
+    {
+      "productName": "GoPro HERO10 Black",
+      "productPhoto": "05-GoPro-HERO10-Black.webp",
+      "productPrice": "$600",
+      "productRating": 4
+    },
+    {
+      "productName": "Logitech MX Master 3 Wireless Mouse",
+      "productPhoto": "06-Logitech-MX-Master-3-Wireless-Mouse.webp",
+      "productPrice": "$90",
+      "productRating": 4
+    },
+    {
+      "productName": "TP-Link Archer AX73 Wi-Fi 6 Router",
+      "productPhoto": "07-TP-Link-Archer-AX73-Wi-Fi-6-Router.webp",
+      "productPrice": "$132",
+      "productRating": 4
+    },
+    {
+      "productName": "Apple iPad Air (2022, 5th Gen)",
+      "productPhoto": "08-Apple-iPad-Air-2022-5th-Gen.webp",
+      "productPrice": "$660",
+      "productRating": 4
+    },
+    {
+      "productName": "Samsung 32-inch UHD 4K Smart TV",
+      "productPhoto": "09-Samsung-32-inch-UHD-4K-Smart-TV.webp",
+      "productPrice": "$432",
+      "productRating": 4
+    },
+    {
+      "productName": "Apple Watch Series 7",
+      "productPhoto": "10-Apple-Watch-Series-7.webp",
+      "productPrice": "$503",
+      "productRating": 4
+    },
+    {
+      "productName": "Dell XPS 13 (2021) Laptop",
+      "productPhoto": "11-Dell-XPS-13-2021-Laptop.png",
+      "productPrice": "$1,560",
+      "productRating": 4
+    },
+    {
+      "productName": "SanDisk Extreme Pro 3.0 USB-C Memory Card Reader",
+      "productPhoto": "12-SanDisk-Extreme-Pro-3-0-USB-C-Memory-Card-Reader.webp",
+      "productPrice": "$36",
+      "productRating": 4
+    },
+    {
+      "productName": "HP LaserJet Pro MFP M428fdw Wireless Printer",
+      "productPhoto": "13-HP-LaserJet-Pro-MFP-M428fdw-Wireless-Printer.webp",
+      "productPrice": "$306",
+      "productRating": 4
+    },
+    {
+      "productName": "Epson EF-100 Smart Portable Projector",
+      "productPhoto": "14-Epson-EF-100-Smart-Portable-Projector.webp",
+      "productPrice": "$900",
+      "productRating": 4
+    }
+  ]
+}

@@ -4,6 +4,6 @@ playwright-report/
 *.log
 .env
 .DS_Store
-datafactory/
+datafactory/users.ts
 allure-results/
 allure-report/
