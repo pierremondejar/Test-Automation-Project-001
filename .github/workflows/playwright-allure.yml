@@ -44,6 +44,8 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL }}
           VALID_USER_EMAIL: ${{ secrets.VALID_USER_EMAIL }}
           VALID_USER_PASSWORD: ${{ secrets.VALID_USER_PASSWORD }}
+          INVALID_USER_EMAIL: ${{ secrets.INVALID_USER_EMAIL }}
+          INVALID_USER_PASSWORD: ${{ secrets.INVALID_USER_PASSWORD }}
         run: npm run test
 
       - name: Generate Allure report
