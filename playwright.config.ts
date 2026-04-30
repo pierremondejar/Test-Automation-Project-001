@@ -1,9 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
+import * as dotenv from 'dotenv';
+
+// Load local env variables
+dotenv.config();
 
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
-
 
 export default defineConfig({
 
@@ -28,7 +31,7 @@ export default defineConfig({
   ],
 
   use: {
-    baseURL: 'https://storedemo.testdino.com',
+    baseURL: process.env.BASE_URL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

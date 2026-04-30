@@ -6,7 +6,7 @@
       "localStorage": [
         {
           "name": "user_access_token",
-          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBpZXJyZW1vbmRlamFyK3Rlc3RAZ21haWwuY29tIiwiaWQiOiI2OWIwNGJmNTJiNGE4ODNiNzYxOTBkMGUiLCJpYXQiOjE3Nzc1NTY3NTEsImV4cCI6MTc3NzU2Mzk1MX0.AJl66HM2l9I00GB2fgX9FjsY-27N-d7ywSgBv0j33iE"
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBpZXJyZW1vbmRlamFyK3Rlc3RAZ21haWwuY29tIiwiaWQiOiI2OWIwNGJmNTJiNGE4ODNiNzYxOTBkMGUiLCJpYXQiOjE3Nzc1NjIxNjYsImV4cCI6MTc3NzU2OTM2Nn0.ya768CRXRHPSnHEsvc0rYaduDH-6hhdn4f_20P6Mb8I"
         },
         {
           "name": "userAddresses",
