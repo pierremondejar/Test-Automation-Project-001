@@ -2,8 +2,6 @@ import { expect, type Locator, Page } from '@playwright/test';
 import { BasePage} from './BasePage';
 import testData from '@datafactory/products/products.json'
 import searchData from '@datafactory/searchData.json'
-import * as fs from 'fs';
-import path from 'path';
 
 export class AllProductsPage extends BasePage {
 
