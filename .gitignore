@@ -7,5 +7,3 @@ playwright-report/
 datafactory/users.ts
 allure-results/
 allure-report/
-tests/auth.setup.ts
-test/loginPage.spec.ts
