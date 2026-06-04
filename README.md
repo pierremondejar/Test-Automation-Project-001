@@ -1,6 +1,6 @@
-# Playwright Test Automation Pet Project
+# Playwright UI Test Automation Pet Project
 
-This repository is a personal pet project for practicing Playwright test automation using TypeScript and the Page Object Model.
+This repository is a personal pet project for practicing Playwright UI test automation using TypeScript and the Page Object Model.
 
 The tests target the TestDino demo store:
 
