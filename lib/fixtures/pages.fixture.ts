@@ -2,6 +2,7 @@ import { AccountPage } from "@pages/AccountPage";
 import { LoginPage } from "@pages/LoginPage";
 import { AllProductsPage} from "@pages/AllProductsPage";
 import { MyCartPage } from "@pages/MyCartPage";
+import { CheckoutPage } from "@pages/CheckoutPage";
 import {test as baseTest} from "@playwright/test";
 
 type MyPages = {
@@ -9,6 +10,7 @@ type MyPages = {
     accountPage: AccountPage;
     allProductsPage: AllProductsPage;
     myCartPage: MyCartPage;
+    checkoutPage: CheckoutPage; 
 }
 
 export const test = baseTest.extend<MyPages>({
@@ -26,7 +28,12 @@ export const test = baseTest.extend<MyPages>({
 
     myCartPage: async ({page}, use) => {
         await use(new MyCartPage(page));
+    },
+
+    checkoutPage: async ({page}, use) => {
+        await use(new CheckoutPage(page));
     }
+
 
 })
 

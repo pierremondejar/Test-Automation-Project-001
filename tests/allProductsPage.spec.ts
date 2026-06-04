@@ -40,4 +40,5 @@ test.describe('All Products Page', async () => {
         await allProductsPage.clickNavbarButton('cart');
         await allProductsPage.verifyCartItemTotal();
     })
+    
 })

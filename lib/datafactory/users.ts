@@ -7,7 +7,13 @@ export const users = {
         userFullName: 'John Doe',
         userFirstName: 'John',
         userLastName: 'Doe',
-        userContact: '9171234567'
+        userContact: '9171234567',
+        userCity: 'Beverly Hills',
+        userState: 'California',
+        userZipCode: '90210',
+        userCountry: 'United States of America',
+        userStreetAddress: '1234 Elm Street'
+
     }
 
 }
