@@ -192,6 +192,7 @@ export class AllProductsPage extends BasePage {
     async goToViewCart(){
         await this.viewCart.click();
         await this.page.reload();
+        //test
     }
     
 }
